@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yashu eMitra - Pro. PRAMOD SAROIYA</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+body { font-family: 'Poppins', sans-serif; }
+
+/* Golden VIP Border */
+.vip-border {
+position: relative;
+}
+.vip-border::before {
+content: "";
+position: absolute;
+inset: 0;
+padding: 3px;
+background: linear-gradient(45deg, gold, orange, gold);
+-webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+-webkit-mask-composite: xor;
+mask-composite: exclude;
+border-radius: 12px;
+animation: borderMove 3s linear infinite;
+}
+@keyframes borderMove {
+0% { background-position: 0% 50%; }
+100% { background-position: 200% 50%; }
+}
+
+/* Verified tick animation */
+@keyframes pulseTick {
+0% { transform: scale(1); }
+50% { transform: scale(1.2); }
+100% { transform: scale(1); }
+}
+.verified-animate {
+animation: pulseTick 1.5s infinite;
+}
+</style>
+</head>
+
+<body class="bg-gradient-to-br from-blue-50 to-yellow-50">
+
+<!-- STICKY VIP HEADER -->
+<header class="sticky top-0 z-50 bg-gradient-to-r from-blue-900 via-blue-800 to-yellow-500 text-white shadow-2xl vip-border">
+
+<div class="max-w-7xl mx-auto flex items-center justify-between p-4">
+
+<!-- LEFT LOGO -->
+<div class="flex items-center gap-3">
+<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/Rajasthan_Government_Logo.png/120px-Rajasthan_Government_Logo.png" 
+class="w-14 h-14 rounded shadow-lg bg-white p-1">
+<span class="font-bold text-lg tracking-wide">eMitra Rajasthan</span>
+</div>
+
+<!-- CENTER TITLE -->
+<div class="text-center">
+<h1 class="text-3xl font-bold">Yashu eMitra</h1>
+<p class="text-sm font-semibold">Pro. PRAMOD SAROIYA</p>
+<p class="text-xs">JIGSANA TAL TARANAGAR 331304</p>
+<p class="text-xs mt-1">📞 WhatsApp: 9571792847</p>
+</div>
+
+<!-- RIGHT SIDE -->
+<div class="flex items-center gap-4">
+
+<!-- Rajasthan Map -->
+<svg viewBox="0 0 512 512" class="w-14 h-14 fill-yellow-400 drop-shadow-lg">
+<path d="M85 110l40-25 60 15 35-30 45 40 60 10-10 70 30 50-50 45-60-15-40 30-45-40-60-10 10-70-30-50z"/>
+</svg>
+
+<!-- Verified Badge -->
+<div class="flex items-center gap-2 bg-green-600 px-3 py-1 rounded-full shadow-xl">
+<svg viewBox="0 0 24 24" class="w-5 h-5 fill-white verified-animate">
+<path d="M9 16.2l-3.5-3.5L4 14.2l5 5 11-11-1.5-1.5z"/>
+</svg>
+<span class="text-sm font-semibold">Verified</span>
+</div>
+
+</div>
+</div>
+</header>
+
+<!-- SEARCH -->
+<div class="p-6 max-w-xl mx-auto">
+<input 
+type="text" 
+id="searchInput"
+placeholder="🔎 Search service..."
+onkeyup="filterServices()"
+class="w-full p-3 rounded-xl border-2 border-blue-700 shadow-lg focus:ring-2 focus:ring-yellow-500">
+</div>
+
+<!-- SERVICES -->
+<div class="px-6 pb-10">
+<h2 class="text-2xl font-bold text-center text-blue-900 mb-6">Our Premium Services</h2>
+<div id="serviceContainer" class="grid md:grid-cols-3 gap-6"></div>
+</div>
+
+<!-- FORM MODAL -->
+<div id="formModal" class="hidden fixed inset-0 bg-black bg-opacity-60 flex justify-center items-center">
+<div class="bg-white p-6 rounded-2xl shadow-2xl w-96 border-t-4 border-yellow-500">
+<h2 class="text-xl font-bold mb-4 text-blue-800">Apply for Service</h2>
+
+<input id="name" type="text" placeholder="Your Name" class="border p-2 w-full mb-3 rounded">
+<input id="mobile" type="text" placeholder="Your Mobile Number" class="border p-2 w-full mb-3 rounded">
+<input id="serviceName" type="hidden">
+
+<button onclick="sendWhatsApp()" 
+class="bg-yellow-500 hover:bg-yellow-600 text-blue-900 font-semibold px-4 py-2 rounded w-full shadow-lg">
+Submit & WhatsApp
+</button>
+
+<button onclick="closeForm()" class="mt-2 text-red-600 w-full">Cancel</button>
+</div>
+</div>
+
+<!-- FLOATING WHATSAPP -->
+<a href="https://wa.me/919571792847" target="_blank"
+class="fixed bottom-6 right-6 bg-green-500 hover:bg-green-600 text-white p-4 rounded-full shadow-2xl text-xl animate-bounce">
+💬
+</a>
+
+<!-- FOOTER -->
+<footer class="bg-blue-900 text-white text-center p-5 mt-10">
+© 2026 Yashu eMitra | Pro. PRAMOD SAROIYA <br>
+📞 WhatsApp: 9571792847
+</footer>
+
+<script>
+const services = [
+"Aadhar Card Service","PAN Card Service","Jan Aadhar Service",
+"Electricity Bill Payment","Water Bill Payment","Ration Card Service",
+"Caste Certificate","Income Certificate","Birth Certificate",
+"Death Certificate","Driving Licence","Vehicle Registration",
+"Passport Apply","Police Verification","PM Kisan Registration",
+"Labour Card","Scholarship Form","E Shram Card",
+"Bank Account Opening","Voter ID Service","Marriage Certificate",
+"Land Record Copy"
+];
+
+function renderServices(list){
+const container = document.getElementById("serviceContainer");
+container.innerHTML = "";
+list.forEach(service=>{
+container.innerHTML += `
+<div class="bg-white p-5 rounded-2xl shadow-xl hover:shadow-2xl transition transform hover:-translate-y-2 border-l-4 border-yellow-500">
+<h3 class="text-lg font-semibold text-blue-800">${service}</h3>
+<button onclick="openForm('${service}')" 
+class="mt-4 bg-blue-800 hover:bg-blue-900 text-white px-4 py-2 rounded-lg w-full shadow-md">
+Apply Now
+</button>
+</div>`;
+});
+}
+
+function filterServices(){
+const search = document.getElementById("searchInput").value.toLowerCase();
+const filtered = services.filter(service =>
+service.toLowerCase().includes(search)
+);
+renderServices(filtered);
+}
+
+function openForm(service){
+document.getElementById("formModal").classList.remove("hidden");
+document.getElementById("serviceName").value = service;
+}
+
+function closeForm(){
+document.getElementById("formModal").classList.add("hidden");
+}
+
+function sendWhatsApp(){
+const name = document.getElementById("name").value;
+const mobile = document.getElementById("mobile").value;
+const service = document.getElementById("serviceName").value;
+
+if(name==="" || mobile===""){
+alert("Please fill all details");
+return;
+}
+
+const message = `Hello Yashu eMitra,
+Name: ${name}
+Mobile: ${mobile}
+Service: ${service}
+
+Please tell me required documents & charges.`;
+
+const url = `https://wa.me/919571792847?text=${encodeURIComponent(message)}`;
+window.open(url, "_blank");
+closeForm();
+}
+
+renderServices(services);
+</script>
+
+</body>
+</html>
